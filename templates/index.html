@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <style>
+        /* Aapka purana CSS yahan rahega, main ise short kar raha hoon */
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        header { text-align: center; background: #667eea; color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { background: #667eea; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .event-card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-top: 10px; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎉 Event Manager</h1>
+        <p>Backend (Python) Connected</p>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <p class="success">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section id="create">
+        <h2>Add New Event</h2>
+        <form action="/add_event" method="POST">
+            <div class="form-group">
+                <label>Event Name</label>
+                <input type="text" name="name" required placeholder="e.g. Birthday Party">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category">
+                    <option value="Social">Social</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Meetup">Meetup</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+            <button type="submit" class="btn">Save to Database</button>
+        </form>
+    </section>
+
+    <hr style="margin: 40px 0;">
+
+    <section id="events">
+        <h2>Upcoming Events</h2>
+        <div id="events-list">
+            {% if events %}
+                {% for event in events %}
+                <div class="event-card">
+                    <h3>{{ event.name }}</h3>
+                    <p><strong>Category:</strong> {{ event.category }}</p>
+                    <p><strong>Date:</strong> {{ event.date }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Abhi koi event nahi hai.</p>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
